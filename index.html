@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ويبي نت</title>
+
+<style>
+
+/* =========================
+إعدادات عامة
+========================= */
+
+body{
+
+margin:0;
+font-family:Arial;
+direction:rtl;
+background:#f5f7fa;
+
+}
+
+/* =========================
+الهيدر
+========================= */
+
+header{
+
+background:#0f172a;
+
+padding:20px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+position:sticky;
+top:0;
+
+z-index:1000;
+
+}
+
+header h1{
+
+color:white;
+font-size:38px;
+
+}
+
+nav a{
+
+color:white;
+
+text-decoration:none;
+
+margin:15px;
+
+font-size:18px;
+
+}
+
+/* =========================
+الواجهة
+========================= */
+
+.hero{
+
+height:100vh;
+
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
+url('https://images.unsplash.com/photo-1519389950473-47ba0277781c');
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+color:white;
+
+}
+
+.hero h2{
+
+font-size:65px;
+
+}
+
+.hero p{
+
+font-size:24px;
+
+}
+
+/* =========================
+المنتجات
+========================= */
+
+.products{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(280px,1fr));
+
+gap:30px;
+
+padding:60px;
+
+}
+
+.card{
+
+background:white;
+
+border-radius:20px;
+
+overflow:hidden;
+
+text-align:center;
+
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+
+transition:0.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.card img{
+
+width:100%;
+height:250px;
+
+object-fit:cover;
+
+}
+
+.card h2{
+
+margin:15px 0;
+
+}
+
+.card p{
+
+font-size:24px;
+
+color:#0077b6;
+
+font-weight:bold;
+
+}
+
+.card button{
+
+background:#0077b6;
+
+color:white;
+
+border:none;
+
+padding:15px 25px;
+
+border-radius:50px;
+
+font-size:18px;
+
+cursor:pointer;
+
+margin-bottom:20px;
+
+}
+
+/* =========================
+أيقونة السلة
+========================= */
+
+.cart-icon{
+
+position:fixed;
+
+top:90px;
+left:20px;
+
+background:#0077b6;
+
+width:70px;
+height:70px;
+
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+color:white;
+
+font-size:28px;
+
+cursor:pointer;
+
+z-index:9999;
+
+}
+
+/* =========================
+السلة
+========================= */
+
+.cart-box{
+
+position:fixed;
+
+top:0;
+left:-420px;
+
+width:400px;
+height:100vh;
+
+background:white;
+
+padding:20px;
+
+box-shadow:0 0 25px rgba(0,0,0,0.3);
+
+transition:0.5s;
+
+overflow-y:auto;
+
+z-index:9999;
+
+}
+
+.cart-box.show{
+
+left:0;
+
+}
+
+#cart-items{
+
+list-style:none;
+
+padding:0;
+
+}
+
+#cart-items li{
+
+background:#f1f1f1;
+
+padding:15px;
+
+margin-bottom:10px;
+
+border-radius:10px;
+
+}
+
+#total-price{
+
+color:#0077b6;
+
+margin-top:20px;
+
+}
+
+/* الدفع */
+
+select{
+
+width:100%;
+
+padding:15px;
+
+border-radius:10px;
+
+font-size:18px;
+
+margin-top:15px;
+
+}
+
+/* زر الشراء */
+
+.buy-btn{
+
+width:100%;
+
+padding:16px;
+
+margin-top:20px;
+
+border:none;
+
+border-radius:50px;
+
+background:#0077b6;
+
+color:white;
+
+font-size:20px;
+
+cursor:pointer;
+
+}
+
+/* =========================
+التواصل
+========================= */
+
+.contact{
+
+background:white;
+
+margin:60px;
+
+padding:40px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0 0 20px rgba(0,0,0,0.2);
+
+}
+
+.contact h1{
+
+color:#0077b6;
+
+}
+
+.contact p{
+
+font-size:22px;
+
+margin:20px 0;
+
+}
+
+/* =========================
+الفوتر
+========================= */
+
+footer{
+
+background:#0f172a;
+
+color:white;
+
+text-align:center;
+
+padding:25px;
+
+margin-top:40px;
+
+}
+
+</style>
+<style>
+
+/* =========================
+إعدادات عامة
+========================= */
+
+body{
+margin:0;
+padding:0;
+font-family:Arial;
+direction:rtl;
+background:#f5f7fa;
+scroll-behavior:smooth;
+}
+
+/* =========================
+الهيدر
+========================= */
+
+header{
+background:#0f172a;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h1{
+color:white;
+font-size:38px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:15px;
+font-size:18px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#00b4d8;
+}
+
+/* =========================
+قسم التواصل
+========================= */
+
+.contact{
+max-width:700px;
+margin:80px auto;
+background:white;
+padding:50px;
+border-radius:25px;
+box-shadow:0 0 25px rgba(0,0,0,0.15);
+text-align:center;
+}
+
+/* العنوان */
+
+.contact h2{
+font-size:50px;
+color:#0077b6;
+margin-bottom:20px;
+}
+
+/* الوصف */
+
+.contact p{
+font-size:22px;
+color:#555;
+margin-bottom:35px;
+}
+
+/* أزرار التواصل */
+
+.social-btn{
+display:block;
+width:320px;
+margin:20px auto;
+padding:18px;
+border-radius:50px;
+text-decoration:none;
+font-size:22px;
+font-weight:bold;
+color:white;
+transition:0.3s;
+}
+
+/* انستا */
+
+.instagram{
+background:linear-gradient(45deg,#833ab4,#fd1d1d,#fcb045);
+}
+
+/* فيسبوك */
+
+.facebook{
+background:#1877f2;
+}
+
+/* تأثير */
+
+.social-btn:hover{
+transform:scale(1.05);
+}
+
+/* معلومات */
+
+.info{
+background:#f1f5f9;
+padding:18px;
+margin-top:20px;
+border-radius:15px;
+font-size:22px;
+}
+
+/* الفورم */
+
+form{
+margin-top:40px;
+}
+
+input,
+textarea{
+width:100%;
+padding:15px;
+margin-top:15px;
+border-radius:12px;
+border:1px solid #ccc;
+font-size:18px;
+}
+
+/* زر الإرسال */
+
+.send-btn{
+margin-top:20px;
+width:100%;
+padding:16px;
+border:none;
+border-radius:50px;
+background:#0077b6;
+color:white;
+font-size:22px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.send-btn:hover{
+background:#00b4d8;
+transform:scale(1.03);
+}
+
+/* الفوتر */
+
+footer{
+background:#0f172a;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:50px;
+}
+.about{
+background:white;
+margin:80px;
+padding:50px;
+border-radius:25px;
+box-shadow:0 0 25px rgba(0,0,0,0.15);
+text-align:center;
+}
+
+.about h2{
+font-size:50px;
+color:#0077b6;
+margin-bottom:20px;
+}
+
+.about p{
+font-size:22px;
+color:#555;
+margin-bottom:15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+الهيدر
+========================= -->
+
+<header>
+
+<h1>ويبي نت</h1>
+
+<nav>
+
+<a href="#">الرئيسية</a>
+<a href="#about">من نحن</a>
+<a href="#products">المنتجات</a>
+<a href="#contact">تواصل معنا</a>
+
+</nav>
+
+</header>
+
+<!-- =========================
+الواجهة
+========================= -->
+
+<section class="hero">
+
+<div>
+
+<h2>
+مرحبًا بكم في ويبي نت
+</h2>
+
+<p>
+أفضل متجر للإلكترونيات الحديثة
+</p>
+
+</div>
+
+</section>
+
+<section class="about" id="about">
+
+<h2>من نحن</h2>
+
+<p>
+ويبي نت هو متجر إلكتروني متخصص في بيع الإلكترونيات الحديثة مثل الهواتف، الحواسيب، والإكسسوارات.
+نهدف إلى تقديم أفضل المنتجات بأفضل جودة وسعر مناسب.
+</p>
+
+<p>
+نحن نعمل على توفير تجربة تسوق سهلة وآمنة وسريعة لجميع العملاء داخل الأردن وخارجها.
+</p>
+
+<p>
+رؤيتنا أن نصبح من أفضل المتاجر الإلكترونية في المنطقة العربية.
+</p>
+
+</section>
+<!-- زر الإغلاق داخل السلة -->
+
+<button onclick="closeCart()">
+✖
+</button>
+<div class="cart-box" id="cartBox">
+
+<!-- =========================
+أيقونة السلة
+========================= -->
+
+<div class="cart-icon" id="cartBtn">
+
+🛒 <span id="count">0</span>
+
+</div>
+
+<!-- =========================
+السلة
+========================= -->
+
+<h2>سلة المشتريات</h2>
+
+<ul id="cart-items"></ul>
+
+<h3 id="total-price">
+المجموع : 0 دينار
+</h3>
+
+<h3>
+طريقة الدفع
+</h3>
+
+<select id="payment-method">
+
+<option>الدفع عند الاستلام</option>
+
+<option>Visa</option>
+
+<option>MasterCard</option>
+
+<option>PayPal</option>
+
+</select>
+
+<button class="buy-btn" onclick="buyNow()">
+
+شراء الآن
+
+</button>
+
+</div>
+
+<!-- =========================
+المنتجات
+========================= -->
+
+<section class="products" id="products">
+
+<!-- هاتف -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+
+<h2>iPhone 15</h2>
+
+<p>850 دينار</p>
+
+<button onclick="addToCart('iPhone 15',850)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- سامسونج -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1580910051074-3eb694886505">
+
+<h2>Samsung S25</h2>
+
+<p>700 دينار</p>
+
+<button onclick="addToCart('Samsung S25',700)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- لابتوب -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853">
+
+<h2>MacBook Pro</h2>
+
+<p>1200 دينار</p>
+
+<button onclick="addToCart('MacBook Pro',1200)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- تابلت -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0">
+
+<h2>iPad Air</h2>
+
+<p>450 دينار</p>
+
+<button onclick="addToCart('iPad Air',450)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- سماعات -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e">
+
+<h2>AirPods</h2>
+
+<p>120 دينار</p>
+
+<button onclick="addToCart('AirPods',120)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- شاشة -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf">
+
+<h2>شاشة ذكية</h2>
+
+<p>350 دينار</p>
+
+<button onclick="addToCart('شاشة ذكية',350)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- جهاز تعليمي -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3">
+
+<h2>جهاز تعليمي</h2>
+
+<p>90 دينار</p>
+
+<button onclick="addToCart('جهاز تعليمي',90)">
+إضافة للسلة
+</button>
+
+</div>
+<!-- =========================
+إكسسوارات إلكترونية
+========================= -->
+
+<!-- كفر هاتف -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1601593346740-925612772716">
+
+<h2>كفر iPhone</h2>
+
+<p>15 دينار</p>
+
+<button onclick="addToCart('كفر iPhone',15)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- شاحن سريع -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0">
+
+<h2>شاحن سريع</h2>
+
+<p>25 دينار</p>
+
+<button onclick="addToCart('شاحن سريع',25)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- باور بانك -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5">
+
+<h2>Power Bank</h2>
+
+<p>40 دينار</p>
+
+<button onclick="addToCart('Power Bank',40)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- سماعة ألعاب -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1599669454699-248893623440">
+
+<h2>Gaming Headset</h2>
+
+<p>55 دينار</p>
+
+<button onclick="addToCart('Gaming Headset',55)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- ماوس لاسلكي -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46">
+
+<h2>ماوس لاسلكي</h2>
+
+<p>18 دينار</p>
+
+<button onclick="addToCart('ماوس لاسلكي',18)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- كيبورد -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1511467687858-23d96c32e4ae">
+
+<h2>كيبورد RGB</h2>
+
+<p>45 دينار</p>
+
+<button onclick="addToCart('كيبورد RGB',45)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- =========================
+أجهزة كهربائية
+========================= -->
+
+<!-- شاشة ذكية -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1593784991095-a205069470b6">
+
+<h2>شاشة ذكية</h2>
+
+<p>350 دينار</p>
+
+<button onclick="addToCart('شاشة ذكية',350)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- مكنسة كهربائية -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1558317374-067fb5f30001">
+
+<h2>مكنسة كهربائية</h2>
+
+<p>120 دينار</p>
+
+<button onclick="addToCart('مكنسة كهربائية',120)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- غسالة -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1">
+
+<h2>غسالة أوتوماتيك</h2>
+
+<p>500 دينار</p>
+
+<button onclick="addToCart('غسالة أوتوماتيك',500)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- ثلاجة -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30">
+
+<h2>ثلاجة حديثة</h2>
+
+<p>750 دينار</p>
+
+<button onclick="addToCart('ثلاجة حديثة',750)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- ميكروويف -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078">
+
+<h2>Microwave</h2>
+
+<p>95 دينار</p>
+
+<button onclick="addToCart('Microwave',95)">
+إضافة للسلة
+</button>
+
+</div>
+
+<!-- مكيف -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304">
+
+<h2>مكيف هواء</h2>
+
+<p>650 دينار</p>
+
+<button onclick="addToCart('مكيف هواء',650)">
+إضافة للسلة
+</button>
+
+</div>
+</section>
+
+<!-- =========================
+التواصل
+========================= -->
+
+
+<section class="contact">
+
+<h2>اتصل بنا</h2>
+
+<p>يمكنك التواصل معنا عبر مواقع التواصل أو إرسال رسالة مباشرة</p>
+
+<!-- أزرار التواصل (توجه للفورم) -->
+
+<a href="https://www.instagram.com/" class="social-btn instagram">
+📷 Instagram
+</a>
+
+<a href="https://www.facebook.com/" class="social-btn facebook">
+📘 Facebook
+</a>
+
+<!-- رقم الهاتف -->
+
+<div class="info">
+📱 0790000000
+</div>
+
+<!-- البريد -->
+
+<div class="info">
+📧 webynet@gmail.com
+</div>
+
+<!-- نموذج التواصل -->
+
+<form id="contact-form" onsubmit="sendMessage(event)">
+
+<input type="text" placeholder="الاسم" required>
+
+<input type="email" placeholder="البريد الإلكتروني" required>
+
+<textarea rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
+
+<button class="send-btn">إرسال الرسالة</button>
+
+</form>
+
+</section>
+
+<!-- =========================
+الفوتر
+========================= -->
+
+
+<script>
+
+function sendMessage(event){
+event.preventDefault();
+alert("تم إرسال رسالتك بنجاح ✅");
+}
+
+</script>
+
+<!-- =========================
+الفوتر
+========================= -->
+
+<footer>
+
+<p>
+© جميع الحقوق محفوظة - ويبي نت 2026
+</p>
+
+</footer>
+
+<script>
+
+/* عدد المنتجات */
+
+let count = 0;
+
+/* السعر */
+
+let total = 0;
+
+/* فتح السلة */
+
+document.getElementById("cartBtn")
+.onclick = function(){
+
+document.getElementById("cartBox")
+.classList.toggle("show");
+
+};
+/* إغلاق السلة */
+
+function closeCart(){
+
+document.getElementById("cartBox")
+.classList.remove("show");
+
+}
+
+/* إضافة منتج */
+
+function addToCart(product,price){
+
+count++;
+
+total += price;
+
+/* تحديث العدد */
+
+document.getElementById("count")
+.innerHTML = count;
+
+/* عنصر */
+
+let li =
+document.createElement("li");
+
+li.innerHTML =
+product + " - " + price + " دينار";
+
+/* إضافة */
+
+document.getElementById("cart-items")
+.appendChild(li);
+
+/* تحديث السعر */
+
+document.getElementById("total-price")
+.innerHTML =
+"المجموع : " + total + " دينار";
+
+}
+
+/* شراء */
+
+function buyNow(){
+
+if(count == 0){
+
+alert("السلة فارغة");
+
+return;
+
+}
+
+/* الانتقال للتواصل */
+
+location.href = "#contact";
+
+}
+
+</script>
+
+</body>
+</html>
